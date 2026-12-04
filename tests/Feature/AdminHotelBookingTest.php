@@ -4,6 +4,7 @@ use App\Models\Hotel;
 use App\Models\HotelBooking;
 use App\Models\HotelRoomSlot;
 use App\Models\User;
+use App\Notifications\HotelBookingNotification;
 use App\Notifications\HotelBookingReceivedNotification;
 use App\Notifications\HotelBookingStatusUpdatedNotification;
 use App\Repositories\HotelRepository;
@@ -241,4 +242,103 @@ it('allows super admin to reject hotel booking and restores room slot availabili
     ]);
 
     expect($hotelRepo->getSlotAvailableQty($this->slot->id, $checkIn, $checkOut))->toBe(10);
+});
+
+it('shows the booked room name in the admin email, booking list, details and print view', function () {
+    $booking = HotelBooking::create([
+        'booking_reference' => 'BK-ROOM1',
+        'user_id' => $this->agent->id,
+        'hotel_id' => $this->hotel->id,
+        'hotel_room_slot_id' => $this->slot->id,
+        'customer_name' => 'Mohammed Ali',
+        'customer_email' => 'mohammed@email.com',
+        'check_in' => now()->addDays(2)->format('Y-m-d'),
+        'check_out' => now()->addDays(5)->format('Y-m-d'),
+        'guests' => 2,
+        'rooms_count' => 1,
+        'price_per_night' => 450,
+        'total_price' => 1350,
+        'currency' => 'AED',
+        'status' => 'new',
+    ]);
+
+    expect((new HotelBookingReceivedNotification($booking))->toMail($this->admin)->introLines)
+        ->toContain('Room Category: Deluxe Room');
+
+    $this->actingAs($this->admin)
+        ->getJson(route('admin.hotels.bookings.show', $booking))
+        ->assertOk()
+        ->assertJsonPath('booking.room_type', 'Deluxe Room');
+
+    $this->get(route('admin.hotels.bookings.index'))
+        ->assertOk()
+        ->assertSee("room: 'Deluxe Room'", false);
+
+    $this->get(route('admin.hotels.bookings.print', $booking))
+        ->assertOk()
+        ->assertSee('Deluxe Room');
+});
+
+it('shows the meal type in booking emails, details, print view and the agent booking list', function () {
+    $this->slot->update(['meal_type' => 'Breakfast']);
+
+    $booking = HotelBooking::create([
+        'booking_reference' => 'BK-MEAL1',
+        'user_id' => $this->agent->id,
+        'hotel_id' => $this->hotel->id,
+        'hotel_room_slot_id' => $this->slot->id,
+        'customer_name' => 'Mohammed Ali',
+        'customer_email' => 'mohammed@email.com',
+        'check_in' => now()->addDays(2)->format('Y-m-d'),
+        'check_out' => now()->addDays(5)->format('Y-m-d'),
+        'guests' => 2,
+        'rooms_count' => 1,
+        'price_per_night' => 450,
+        'total_price' => 1350,
+        'currency' => 'AED',
+        'status' => 'new',
+    ]);
+
+    expect((new HotelBookingReceivedNotification($booking))->toMail($this->admin)->introLines)
+        ->toContain('Meal Type: Breakfast')
+        ->and((new HotelBookingNotification($booking, 'customer'))->toMail($this->admin)->introLines)
+        ->toContain('Meal Type: Breakfast');
+
+    $this->actingAs($this->admin)
+        ->getJson(route('admin.hotels.bookings.show', $booking))
+        ->assertOk()
+        ->assertJsonPath('booking.meal_type', 'Breakfast');
+
+    $this->get(route('admin.hotels.bookings.index'))->assertOk()->assertSee("meal_type: 'Breakfast'", false);
+    $this->get(route('admin.hotels.bookings.print', $booking))->assertOk()->assertSee('Breakfast');
+
+    $this->actingAs($this->agent)
+        ->get(route('agent.hotel-bookings.index'))
+        ->assertOk()
+        ->assertSee('Breakfast');
+});
+
+it('does not invent a phone number or notes when the customer gave none', function () {
+    $booking = HotelBooking::create([
+        'booking_reference' => 'BK-EMPTY1',
+        'user_id' => $this->agent->id,
+        'hotel_id' => $this->hotel->id,
+        'hotel_room_slot_id' => $this->slot->id,
+        'customer_name' => 'Mohammed Ali',
+        'customer_email' => 'mohammed@email.com',
+        'check_in' => now()->addDays(2)->format('Y-m-d'),
+        'check_out' => now()->addDays(5)->format('Y-m-d'),
+        'status' => 'new',
+    ]);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.hotels.bookings.index'))
+        ->assertOk()
+        ->assertSee("phone: 'Not provided'", false)
+        ->assertSee("notes: 'Not provided'", false);
+
+    $this->get(route('admin.hotels.bookings.print', $booking))
+        ->assertOk()
+        ->assertSee('Not provided')
+        ->assertDontSee('+97155');
 });

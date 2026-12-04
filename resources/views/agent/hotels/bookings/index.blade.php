@@ -95,6 +95,9 @@
                             {{-- Room Type --}}
                             <td class="px-4 py-3 text-xs font-medium text-gray-800">
                                 {{ $booking->roomSlot?->name ?? 'Standard Room' }}
+                                @if ($booking->roomSlot?->meal_type)
+                                    <div class="text-[11px] text-gray-500 font-normal">{{ $booking->roomSlot->meal_type }}</div>
+                                @endif
                             </td>
 
                             {{-- Customer Information --}}

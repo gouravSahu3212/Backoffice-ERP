@@ -338,6 +338,9 @@
                         {{-- Capacity & Real Availability Count --}}
                         <div class="flex items-center gap-1.5 flex-wrap text-xs text-gray-500 font-medium">
                             <span x-text="`Capacity: ${slot.capacity} guests`"></span>
+                            <template x-if="slot.meal_type">
+                                <span class="bg-gray-100 text-gray-800 px-2 py-0.5 rounded text-[10px] font-semibold" x-text="slot.meal_type"></span>
+                            </template>
                             <template x-if="slot.month">
                                 <span class="inline-flex items-center gap-1">
                                     <span class="bg-gray-100 text-gray-800 px-2 py-0.5 rounded text-[10px] font-semibold" x-text="slot.month"></span>
@@ -400,7 +403,7 @@
                 <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
                     <div>
                         <h2 class="text-xl font-bold text-gray-900">Complete Room Booking</h2>
-                        <p class="text-xs text-gray-500" x-text="selectedSlot ? `${selectedSlot.name} at ${selectedHotel.name}` : ''"></p>
+                        <p class="text-xs text-gray-500" x-text="selectedSlot ? `${selectedSlot.name}${selectedSlot.meal_type ? ' (' + selectedSlot.meal_type + ')' : ''} at ${selectedHotel.name}` : ''"></p>
                     </div>
                     <button type="button" @click="bookingModalOpen = false" class="text-gray-400 hover:text-gray-600 p-1">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

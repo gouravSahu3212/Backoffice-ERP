@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Agent;
 
+use App\Models\HotelRoomSlot;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateHotelRoomSlotRequest extends FormRequest
 {
@@ -21,6 +23,7 @@ class UpdateHotelRoomSlotRequest extends FormRequest
             'currency' => ['required', 'string', 'max:10'],
             'month' => ['nullable', 'string', 'in:January,February,March,April,May,June,July,August,September,October,November,December'],
             'season_type' => ['nullable', 'string', 'in:High,Low,Shoulder'],
+            'meal_type' => ['nullable', 'string', Rule::in(HotelRoomSlot::MEAL_TYPES)],
             'is_active' => ['nullable', 'boolean'],
         ];
     }

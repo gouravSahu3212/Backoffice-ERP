@@ -58,7 +58,7 @@
                 <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm border border-gray-100">
                     <p><span class="text-gray-500 font-medium">Customer Name:</span> <strong class="text-gray-900">{{ $booking->customer_name }}</strong></p>
                     <p><span class="text-gray-500 font-medium">Email:</span> <span class="text-gray-900">{{ $booking->customer_email }}</span></p>
-                    <p><span class="text-gray-500 font-medium">Phone:</span> <span class="text-gray-900">{{ $booking->customer_phone ?? '+971551234567' }}</span></p>
+                    <p><span class="text-gray-500 font-medium">Phone:</span> <span class="text-gray-900">{{ $booking->customer_phone ?? 'Not provided' }}</span></p>
                     <p><span class="text-gray-500 font-medium">Guests:</span> <span class="text-gray-900">{{ $booking->guests }} Pax</span></p>
                 </div>
             </div>
@@ -69,7 +69,8 @@
                 <div class="bg-gray-50 rounded-xl p-4 space-y-2 text-sm border border-gray-100">
                     <p><span class="text-gray-500 font-medium">Hotel:</span> <strong class="text-gray-900">{{ $booking->hotel->name ?? 'N/A' }}</strong></p>
                     <p><span class="text-gray-500 font-medium">Location:</span> <span class="text-gray-900">{{ $booking->hotel->location->name ?? 'UAE' }}</span></p>
-                    <p><span class="text-gray-500 font-medium">Room Category:</span> <span class="text-gray-900">{{ $booking->roomSlot->room_type_name ?? 'Room' }}</span></p>
+                    <p><span class="text-gray-500 font-medium">Room Category:</span> <span class="text-gray-900">{{ $booking->roomSlot->name ?? 'Room' }}</span></p>
+                    <p><span class="text-gray-500 font-medium">Meal Type:</span> <span class="text-gray-900">{{ $booking->roomSlot->meal_type ?? 'Not specified' }}</span></p>
                     <p><span class="text-gray-500 font-medium">Rooms Count:</span> <span class="text-gray-900">{{ $booking->rooms_count }} Room(s)</span></p>
                 </div>
             </div>

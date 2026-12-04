@@ -15,7 +15,9 @@ class VehicleTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'      => $this->faker->randomElement(['Sedan', 'SUV', 'Van', 'Bus', 'Limousine']),
+            'name' => $this->faker->randomElement(['Sedan', 'SUV', 'Van', 'Bus', 'Limousine']),
+            'max_pax' => 3,
+            'max_luggage' => 2,
             'is_active' => true,
         ];
     }

@@ -11,6 +11,8 @@ class VehicleType extends Model
 
     protected $fillable = [
         'name',
+        'max_pax',
+        'max_luggage',
         'is_active',
     ];
 
@@ -20,6 +22,8 @@ class VehicleType extends Model
     protected function casts(): array
     {
         return [
+            'max_pax' => 'integer',
+            'max_luggage' => 'integer',
             'is_active' => 'boolean',
         ];
     }

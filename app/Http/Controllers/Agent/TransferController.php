@@ -127,8 +127,8 @@ class TransferController
             'to_location' => $rate->toLocation->name ?? 'N/A',
             'route_label' => ($rate->fromLocation->name ?? 'N/A').' → '.($rate->toLocation->name ?? 'N/A'),
             'vehicle' => $rate->vehicleType->name ?? 'Standard Vehicle',
-            'pax' => $this->guessPaxCount($rate->vehicleType->name ?? ''),
-            'luggage' => $this->guessLuggageCount($rate->vehicleType->name ?? ''),
+            'pax' => $rate->vehicleType?->max_pax,
+            'luggage' => $rate->vehicleType?->max_luggage,
             'duration' => '~1.5h',
             'fare_type' => $rate->fare_type ?? 'fixed',
             'price' => (float) $rate->price,
@@ -177,8 +177,8 @@ class TransferController
             'route_label' => ($rate->airport->name ?? 'Airport').' ↔ '.($rate->zone->name ?? 'Zone'),
             'vehicle' => $rate->vehicleType->name ?? 'Standard Vehicle',
             'transfer_type' => ucfirst($rate->transfer_type ?? 'pickup'),
-            'pax' => $this->guessPaxCount($rate->vehicleType->name ?? ''),
-            'luggage' => $this->guessLuggageCount($rate->vehicleType->name ?? ''),
+            'pax' => $rate->vehicleType?->max_pax,
+            'luggage' => $rate->vehicleType?->max_luggage,
             'duration' => '~45m',
             'fare_type' => $rate->fare_type ?? 'fixed',
             'price' => (float) $rate->price,
@@ -222,42 +222,13 @@ class TransferController
             'to_location' => $rate->toLocation->name ?? 'N/A',
             'route_label' => ($rate->fromLocation->name ?? 'N/A').' → '.($rate->toLocation->name ?? 'N/A'),
             'vehicle' => $rate->vehicleModel->name ?? $rate->vehicleType->name ?? 'Chauffeur Vehicle',
-            'pax' => $this->guessPaxCount($rate->vehicleType->name ?? ''),
-            'luggage' => $this->guessLuggageCount($rate->vehicleType->name ?? ''),
+            'pax' => $rate->vehicleType?->max_pax,
+            'luggage' => $rate->vehicleType?->max_luggage,
             'duration' => $rate->fare_type === 'half_day' ? 'Half Day (~5h)' : 'Full Day (~10h)',
             'fare_type' => $rate->fare_type ?? 'full_day',
             'price' => (float) $rate->price,
             'currency' => $rate->currency ?? 'AED',
             'notes' => $rate->notes ?? 'Private vehicle with dedicated driver for full-day service',
         ]);
-    }
-
-    private function guessPaxCount(string $vehicleType): int
-    {
-        $type = strtolower($vehicleType);
-        if (str_contains($type, 'suv')) {
-            return 5;
-        }
-        if (str_contains($type, 'van') || str_contains($type, 'bus')) {
-            return 8;
-        }
-        if (str_contains($type, 'luxury')) {
-            return 3;
-        }
-
-        return 3;
-    }
-
-    private function guessLuggageCount(string $vehicleType): int
-    {
-        $type = strtolower($vehicleType);
-        if (str_contains($type, 'suv')) {
-            return 4;
-        }
-        if (str_contains($type, 'van') || str_contains($type, 'bus')) {
-            return 6;
-        }
-
-        return 2;
     }
 }

@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\TourRequestController as AdminTourRequestControll
 use App\Http\Controllers\Admin\TransferBookingController;
 use App\Http\Controllers\Admin\TransferController;
 use App\Http\Controllers\Admin\TransferRequestController as AdminTransferRequestController;
+use App\Http\Controllers\Admin\VehicleTypeController;
 use App\Http\Controllers\Agent\ActivityLogController as AgentActivityLogController;
 use App\Http\Controllers\Agent\DashboardController as AgentDashboard;
 use App\Http\Controllers\Agent\HotelBookingController as AgentHotelBookingController;
@@ -63,7 +64,8 @@ Route::middleware(['auth'])->group(function () {
             Route::patch('transfers/city-rates/{rate}/toggle-status', [CityTransferRateController::class, 'toggleStatus'])->name('transfers.city-rates.toggle-status');
             Route::delete('transfers/city-rates/{rate}', [CityTransferRateController::class, 'destroy'])->name('transfers.city-rates.destroy');
             Route::post('transfers/locations', [CityTransferRateController::class, 'storeLocation'])->name('transfers.locations.store');
-            Route::post('transfers/vehicle-types', [CityTransferRateController::class, 'storeVehicleType'])->name('transfers.vehicle-types.store');
+            Route::post('transfers/vehicle-types', [VehicleTypeController::class, 'store'])->name('transfers.vehicle-types.store');
+            Route::put('transfers/vehicle-types/{vehicleType}', [VehicleTypeController::class, 'update'])->name('transfers.vehicle-types.update');
 
             // Airport Transfer Rates
             Route::post('transfers/airport-rates', [AirportTransferRateController::class, 'store'])->name('transfers.airport-rates.store');
@@ -71,7 +73,6 @@ Route::middleware(['auth'])->group(function () {
             Route::patch('transfers/airport-rates/{rate}/toggle-status', [AirportTransferRateController::class, 'toggleStatus'])->name('transfers.airport-rates.toggle-status');
             Route::delete('transfers/airport-rates/{rate}', [AirportTransferRateController::class, 'destroy'])->name('transfers.airport-rates.destroy');
             Route::post('transfers/zones', [AirportTransferRateController::class, 'storeZone'])->name('transfers.zones.store');
-            Route::post('transfers/airport-vehicle-types', [AirportTransferRateController::class, 'storeVehicleType'])->name('transfers.airport-vehicle-types.store');
 
             // Full-day Rates
             Route::post('transfers/full-day-rates', [FullDayTransferRateController::class, 'store'])->name('transfers.full-day-rates.store');

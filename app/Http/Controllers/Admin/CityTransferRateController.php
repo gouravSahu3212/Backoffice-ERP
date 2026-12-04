@@ -6,7 +6,6 @@ use App\Http\Requests\Admin\StoreCityTransferRateRequest;
 use App\Http\Requests\Admin\UpdateCityTransferRateRequest;
 use App\Models\CityTransferRate;
 use App\Models\TransferLocation;
-use App\Models\VehicleType;
 use App\Services\CityTransferRateService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,7 +24,7 @@ class CityTransferRateController extends AdminController
         return response()->json([
             'success' => true,
             'message' => 'Rate created successfully.',
-            'rate'    => $this->formatRate($rate),
+            'rate' => $this->formatRate($rate),
             'row_html' => view('admin.transfers._city_rate_row', compact('rate'))->render(),
         ]);
     }
@@ -38,7 +37,7 @@ class CityTransferRateController extends AdminController
         return response()->json([
             'success' => true,
             'message' => 'Rate updated successfully.',
-            'rate'    => $this->formatRate($rate),
+            'rate' => $this->formatRate($rate),
             'row_html' => view('admin.transfers._city_rate_row', compact('rate'))->render(),
         ]);
     }
@@ -49,7 +48,7 @@ class CityTransferRateController extends AdminController
         $rate->refresh();
 
         return response()->json([
-            'success'   => true,
+            'success' => true,
             'is_active' => $rate->is_active,
         ]);
     }
@@ -75,34 +74,14 @@ class CityTransferRateController extends AdminController
         ]);
 
         $location = TransferLocation::create([
-            'name'      => $request->name,
-            'type'      => $request->type,
+            'name' => $request->name,
+            'type' => $request->type,
             'is_active' => true,
         ]);
 
         return response()->json([
-            'success'  => true,
+            'success' => true,
             'location' => ['id' => $location->id, 'name' => $location->name],
-        ]);
-    }
-
-    /**
-     * Endpoint to create a new vehicle type inline from the modal.
-     */
-    public function storeVehicleType(Request $request): JsonResponse
-    {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-        ]);
-
-        $vehicleType = VehicleType::create([
-            'name'      => $request->name,
-            'is_active' => true,
-        ]);
-
-        return response()->json([
-            'success'      => true,
-            'vehicle_type' => ['id' => $vehicleType->id, 'name' => $vehicleType->name],
         ]);
     }
 
@@ -112,18 +91,18 @@ class CityTransferRateController extends AdminController
     private function formatRate(CityTransferRate $rate): array
     {
         return [
-            'id'                => $rate->id,
-            'from_location_id'  => $rate->from_location_id,
-            'to_location_id'    => $rate->to_location_id,
-            'vehicle_type_id'   => $rate->vehicle_type_id,
-            'from_location'     => $rate->fromLocation->name,
-            'to_location'       => $rate->toLocation->name,
-            'vehicle_type'      => $rate->vehicleType->name,
-            'fare_type'         => $rate->fare_type,
-            'price'             => $rate->price,
-            'currency'          => $rate->currency,
-            'notes'             => $rate->notes,
-            'is_active'         => $rate->is_active,
+            'id' => $rate->id,
+            'from_location_id' => $rate->from_location_id,
+            'to_location_id' => $rate->to_location_id,
+            'vehicle_type_id' => $rate->vehicle_type_id,
+            'from_location' => $rate->fromLocation->name,
+            'to_location' => $rate->toLocation->name,
+            'vehicle_type' => $rate->vehicleType->name,
+            'fare_type' => $rate->fare_type,
+            'price' => $rate->price,
+            'currency' => $rate->currency,
+            'notes' => $rate->notes,
+            'is_active' => $rate->is_active,
         ];
     }
 }
