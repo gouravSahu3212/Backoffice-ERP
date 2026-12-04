@@ -155,15 +155,16 @@
                                             reference: '{{ $b->booking_reference }}',
                                             customer: '{{ addslashes($b->customer_name) }}',
                                             email: '{{ addslashes($b->customer_email) }}',
-                                            phone: '{{ addslashes($b->customer_phone ?? '+971551234567') }}',
+                                            phone: '{{ addslashes($b->customer_phone ?? 'Not provided') }}',
                                             hotel: '{{ addslashes($b->hotel->name ?? 'N/A') }}',
-                                            room: '{{ addslashes($b->roomSlot->room_type_name ?? 'Room') }}',
+                                            room: '{{ addslashes($b->roomSlot->name ?? 'Room') }}',
+                                            meal_type: '{{ $b->roomSlot->meal_type ?? 'Not specified' }}',
                                             check_in: '{{ $b->check_in?->format('Y-m-d') }}',
                                             check_out: '{{ $b->check_out?->format('Y-m-d') }}',
                                             nights: {{ $nightsCount }},
                                             total: '{{ number_format($b->total_price, 0) }} {{ $b->currency ?? 'AED' }}',
                                             status: '{{ $displayStatus }}',
-                                            notes: '{{ addslashes($b->special_requests ?? 'Late check-in') }}',
+                                            notes: '{{ addslashes($b->special_requests ?? 'Not provided') }}',
                                             created_at: '{{ $b->created_at?->format('Y-m-d') }}',
                                             payment: '{{ $isPaid ? 'card (paid)' : '-' }}'
                                         })"
@@ -275,6 +276,10 @@
                             <div>
                                 <span class="text-gray-500 font-medium">Room:</span>
                                 <span class="text-gray-900 font-medium ml-1.5" x-text="activeBooking.room"></span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 font-medium">Meal Type:</span>
+                                <span class="text-gray-900 font-medium ml-1.5" x-text="activeBooking.meal_type"></span>
                             </div>
                             <div>
                                 <span class="text-gray-500 font-medium">Check-out:</span>

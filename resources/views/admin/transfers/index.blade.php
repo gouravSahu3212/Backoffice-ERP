@@ -295,6 +295,9 @@
                             <button type="button" id="add-vehicle-type-btn"
                                 class="add-inline-vehicle flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
                                 data-target="vehicle-type" title="Add new vehicle type">+ New</button>
+                            <button type="button"
+                                class="edit-vehicle-capacity flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
+                                data-target="vehicle-type" title="Set maximum passengers and luggage">Capacity</button>
                         </div>
                         <p class="field-error text-red-500 text-xs mt-1 hidden" data-field="vehicle_type_id"></p>
                     </div>
@@ -422,7 +425,7 @@
     <div id="new-vehicle-modal" class="fixed inset-0 z-[60] hidden items-center justify-center">
         <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
         <div class="relative bg-white rounded-md shadow-xl w-full max-w-sm mx-4 p-6">
-            <h3 class="text-lg font-bold text-gray-900 mb-4">Add New Vehicle Type</h3>
+            <h3 id="new-vehicle-title" class="text-lg font-bold text-gray-900 mb-4">Add New Vehicle Type</h3>
             <div class="space-y-3">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Name <span
@@ -431,6 +434,21 @@
                         class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 transition"
                         placeholder="e.g. Limousine" />
                 </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="new-vehicle-max-pax" class="block text-sm font-medium text-gray-700 mb-1">Max Passengers</label>
+                        <input id="new-vehicle-max-pax" type="number" min="1" max="200"
+                            class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 transition"
+                            placeholder="e.g. 3" />
+                    </div>
+                    <div>
+                        <label for="new-vehicle-max-luggage" class="block text-sm font-medium text-gray-700 mb-1">Max Luggage</label>
+                        <input id="new-vehicle-max-luggage" type="number" min="0" max="200"
+                            class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 transition"
+                            placeholder="e.g. 2" />
+                    </div>
+                </div>
+                <input type="hidden" id="new-vehicle-id" value="" />
                 <input type="hidden" id="new-vehicle-target" value="" />
                 <p id="new-vehicle-error" class="text-red-500 text-xs hidden"></p>
             </div>
@@ -445,7 +463,7 @@
                             stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 12 0 12 4v8z"></path>
                     </svg>
-                    Add
+                    Save
                 </button>
             </div>
         </div>
@@ -593,8 +611,11 @@
                                 @endforeach
                             </select>
                             <button type="button" id="add-airport-vehicle-type-btn"
-                                class="flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
-                                title="Add new vehicle type">+ New</button>
+                                class="add-inline-vehicle flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
+                                data-target="airport-vehicle-type" title="Add new vehicle type">+ New</button>
+                            <button type="button"
+                                class="edit-vehicle-capacity flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
+                                data-target="airport-vehicle-type" title="Set maximum passengers and luggage">Capacity</button>
                         </div>
                         <p class="field-error-airport text-red-500 text-xs mt-1 hidden" data-field="vehicle_type_id"></p>
                     </div>
@@ -757,6 +778,9 @@
                             <button type="button"
                                 class="add-inline-vehicle flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
                                 data-target="full-day-vehicle-select" title="Add new vehicle type">+ New</button>
+                            <button type="button"
+                                class="edit-vehicle-capacity flex-shrink-0 px-3 py-2 text-xs font-semibold border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
+                                data-target="full-day-vehicle-select" title="Set maximum passengers and luggage">Capacity</button>
                         </div>
                         <p class="field-error-full-day text-red-500 text-xs mt-1 hidden" data-field="vehicle_type_id"></p>
                     </div>
@@ -877,40 +901,6 @@
                     class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-lg transition-colors">
                     <svg id="new-zone-spinner" class="hidden animate-spin w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg"
                         fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                            stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 12 0 12 4v8z"></path>
-                    </svg>
-                    Add
-                </button>
-            </div>
-        </div>
-    </div>
-
-    {{-- ======================================================
-         ADD NEW AIRPORT VEHICLE TYPE MINI MODAL
-         ====================================================== --}}
-    <div id="new-airport-vehicle-modal" class="fixed inset-0 z-[60] hidden items-center justify-center">
-        <div class="absolute inset-0 bg-black/30 backdrop-blur-sm"></div>
-        <div class="relative bg-white rounded-md shadow-xl w-full max-w-sm mx-4 p-6">
-            <h3 class="text-lg font-bold text-gray-900 mb-4">Add New Vehicle Type</h3>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Name <span
-                            class="text-red-500">*</span></label>
-                    <input id="new-airport-vehicle-name" type="text"
-                        class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 transition"
-                        placeholder="e.g. Limousine" />
-                </div>
-                <p id="new-airport-vehicle-error" class="text-red-500 text-xs hidden"></p>
-            </div>
-            <div class="flex justify-end gap-3 mt-5">
-                <button type="button" id="cancel-new-airport-vehicle"
-                    class="px-4 py-2 text-sm font-semibold text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">Cancel</button>
-                <button type="button" id="save-new-airport-vehicle"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gray-900 hover:bg-gray-700 rounded-lg transition-colors">
-                    <svg id="new-airport-vehicle-spinner" class="hidden animate-spin w-3.5 h-3.5"
-                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                             stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 12 0 12 4v8z"></path>
@@ -1334,20 +1324,45 @@
             const newVehicleSpinner = document.getElementById('new-vehicle-spinner');
 
             const newVehicleTarget = document.getElementById('new-vehicle-target');
+            const newVehicleTitle = document.getElementById('new-vehicle-title');
+            const newVehicleId = document.getElementById('new-vehicle-id');
+            const newVehicleMaxPax = document.getElementById('new-vehicle-max-pax');
+            const newVehicleMaxLuggage = document.getElementById('new-vehicle-max-luggage');
+            const vehicleTypes = {{ Illuminate\Support\Js::from($vehicleTypes->keyBy('id')) }};
+
+            function openVehicleModal(target, vehicleType = null) {
+                newVehicleTitle.textContent = vehicleType ? 'Passengers & Luggage' : 'Add New Vehicle Type';
+                newVehicleId.value = vehicleType?.id ?? '';
+                newVehicleName.value = vehicleType?.name ?? '';
+                newVehicleName.disabled = Boolean(vehicleType);
+                newVehicleMaxPax.value = vehicleType?.max_pax ?? '';
+                newVehicleMaxLuggage.value = vehicleType?.max_luggage ?? '';
+                newVehicleTarget.value = target;
+                newVehicleError.classList.add('hidden');
+                showModal(newVehicleModal);
+                (vehicleType ? newVehicleMaxPax : newVehicleName).focus();
+            }
 
             document.querySelectorAll('.add-inline-vehicle').forEach(btn => {
+                btn.addEventListener('click', () => openVehicleModal(btn.dataset.target));
+            });
+
+            document.querySelectorAll('.edit-vehicle-capacity').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    newVehicleName.value = '';
-                    newVehicleTarget.value = btn.dataset.target || 'rate-vehicle';
-                    newVehicleError.classList.add('hidden');
-                    showModal(newVehicleModal);
-                    newVehicleName.focus();
+                    const vehicleType = vehicleTypes[document.getElementById(btn.dataset.target).value];
+                    const fieldError = btn.parentElement.parentElement.querySelector('[data-field="vehicle_type_id"]');
+                    fieldError.textContent = vehicleType ? '' : 'Select a vehicle type first.';
+                    fieldError.classList.toggle('hidden', Boolean(vehicleType));
+                    if (vehicleType) {
+                        openVehicleModal(btn.dataset.target, vehicleType);
+                    }
                 });
             });
 
             document.getElementById('cancel-new-vehicle').addEventListener('click', () => hideModal(newVehicleModal));
 
             document.getElementById('save-new-vehicle').addEventListener('click', async () => {
+                const id = newVehicleId.value;
                 const name = newVehicleName.value.trim();
                 if (!name) {
                     newVehicleError.textContent = 'Name is required.';
@@ -1358,27 +1373,27 @@
                 newVehicleSpinner.classList.remove('hidden');
 
                 try {
-                    const data = await apiFetch(ROUTES.storeVehicle, 'POST', {
-                        name
-                    });
+                    const capacity = {
+                        max_pax: newVehicleMaxPax.value || null,
+                        max_luggage: newVehicleMaxLuggage.value || null,
+                    };
+                    const data = id
+                        ? await apiFetch(`${ROUTES.storeVehicle}/${id}`, 'PUT', capacity)
+                        : await apiFetch(ROUTES.storeVehicle, 'POST', { name, ...capacity });
+
                     if (data.success) {
                         const vt = data.vehicle_type;
-                        const option = new Option(vt.name, vt.id);
+                        vehicleTypes[vt.id] = vt;
 
-                         // Add to selects
-                         const fullDayVehicleSel = document.getElementById('full-day-vehicle-select');
-                         const inlineModelTypeSel = document.getElementById('new-vehicle-model-type-select');
-                         [vehicleSel, fullDayVehicleSel, inlineModelTypeSel].forEach(sel => {
-                             if (sel) {
-                                 sel.add(option.cloneNode(true));
-                             }
-                         });
+                        if (!id) {
+                            ['vehicle-type', 'airport-vehicle-type', 'full-day-vehicle-select', 'new-vehicle-model-type-select'].forEach(selectId => {
+                                document.getElementById(selectId)?.add(new Option(vt.name, vt.id));
+                            });
 
-                        // Select in target
-                        const target = newVehicleTarget.value;
-                        const targetSel = document.getElementById(target);
-                        if (targetSel) {
-                            targetSel.value = vt.id;
+                            const targetSel = document.getElementById(newVehicleTarget.value);
+                            if (targetSel) {
+                                targetSel.value = vt.id;
+                            }
                         }
 
                         hideModal(newVehicleModal);
@@ -1495,7 +1510,6 @@
                 toggle: (id) => `{{ url('admin/transfers/airport-rates') }}/${id}/toggle-status`,
                 destroy: (id) => `{{ url('admin/transfers/airport-rates') }}/${id}`,
                 storeZone: '{{ route('admin.transfers.zones.store') }}',
-                storeVehicle: '{{ route('admin.transfers.airport-vehicle-types.store') }}',
             };
 
             const CSRF = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
@@ -1789,62 +1803,6 @@
             newZoneName.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     document.getElementById('save-new-zone').click();
-                }
-            });
-
-            // ── Add New Airport Vehicle Type Mini Modal ───────────────────────────────
-            const newAirportVehicleModal = document.getElementById('new-airport-vehicle-modal');
-            const newAirportVehicleName = document.getElementById('new-airport-vehicle-name');
-            const newAirportVehicleError = document.getElementById('new-airport-vehicle-error');
-            const newAirportVehicleSpinner = document.getElementById('new-airport-vehicle-spinner');
-
-            document.getElementById('add-airport-vehicle-type-btn').addEventListener('click', () => {
-                newAirportVehicleName.value = '';
-                newAirportVehicleError.classList.add('hidden');
-                showModal(newAirportVehicleModal);
-                newAirportVehicleName.focus();
-            });
-
-            document.getElementById('cancel-new-airport-vehicle').addEventListener('click', () => hideModal(
-                newAirportVehicleModal));
-            newAirportVehicleModal.querySelector('.absolute').addEventListener('click', () => hideModal(
-                newAirportVehicleModal));
-
-            document.getElementById('save-new-airport-vehicle').addEventListener('click', async () => {
-                const name = newAirportVehicleName.value.trim();
-                if (!name) {
-                    newAirportVehicleError.textContent = 'Name is required.';
-                    newAirportVehicleError.classList.remove('hidden');
-                    return;
-                }
-
-                newAirportVehicleSpinner.classList.remove('hidden');
-
-                try {
-                    const data = await apiFetch(AIRPORT_ROUTES.storeVehicle, 'POST', {
-                        name
-                    });
-                    if (data.success) {
-                        const vt = data.vehicle_type;
-                        const option = new Option(vt.name, vt.id);
-                        airportVehicle.add(option);
-                        airportVehicle.value = vt.id;
-                        hideModal(newAirportVehicleModal);
-                    } else {
-                        newAirportVehicleError.textContent = data.message ?? 'Error saving vehicle type.';
-                        newAirportVehicleError.classList.remove('hidden');
-                    }
-                } catch (err) {
-                    newAirportVehicleError.textContent = 'Network error.';
-                    newAirportVehicleError.classList.remove('hidden');
-                } finally {
-                    newAirportVehicleSpinner.classList.add('hidden');
-                }
-            });
-
-            newAirportVehicleName.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    document.getElementById('save-new-airport-vehicle').click();
                 }
             });
 

@@ -263,7 +263,17 @@
                         </div>
 
                         {{-- Notes --}}
-                        <p class="text-xs text-gray-500 mb-5" x-text="item.notes"></p>
+                        <p class="text-xs text-gray-500 mb-3" x-text="item.notes"></p>
+
+                        {{-- Passengers & luggage --}}
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <template x-if="item.pax !== null">
+                                <span class="bg-gray-100 text-gray-800 px-2 py-0.5 rounded text-[11px] font-medium" x-text="`Max passengers: ${item.pax}`"></span>
+                            </template>
+                            <template x-if="item.luggage !== null">
+                                <span class="bg-gray-100 text-gray-800 px-2 py-0.5 rounded text-[11px] font-medium" x-text="`Max luggage: ${item.luggage}`"></span>
+                            </template>
+                        </div>
                     </div>
 
                     {{-- Bottom price & action --}}
@@ -349,6 +359,14 @@
                         <div>
                             <span class="text-gray-400 block mb-0.5">Vehicle:</span>
                             <span class="font-semibold text-gray-900" x-text="selectedItem.vehicle"></span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block mb-0.5">Max Passengers:</span>
+                            <span class="font-semibold text-gray-900" x-text="selectedItem.pax ?? 'Not specified'"></span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block mb-0.5">Max Luggage:</span>
+                            <span class="font-semibold text-gray-900" x-text="selectedItem.luggage ?? 'Not specified'"></span>
                         </div>
                         <div>
                             <span class="text-gray-400 block mb-0.5">Fare Type:</span>

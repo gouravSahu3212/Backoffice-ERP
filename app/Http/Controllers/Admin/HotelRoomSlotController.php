@@ -32,6 +32,7 @@ class HotelRoomSlotController extends AdminController
                 'currency' => $slot->currency,
                 'month' => $slot->month,
                 'season_type' => $slot->season_type,
+                'meal_type' => $slot->meal_type,
                 'is_active' => (bool) $slot->is_active,
             ],
         ]);
@@ -54,6 +55,7 @@ class HotelRoomSlotController extends AdminController
                 'currency' => $slot->currency,
                 'month' => $slot->month,
                 'season_type' => $slot->season_type,
+                'meal_type' => $slot->meal_type,
                 'is_active' => (bool) $slot->is_active,
             ],
         ]);

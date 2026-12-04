@@ -24,7 +24,8 @@ class HotelBookingReceivedNotification extends Notification
     {
         $ref = $this->booking->booking_reference;
         $hotelName = $this->booking->hotel->name ?? 'Hotel';
-        $roomType = $this->booking->roomSlot->room_type_name ?? 'Room';
+        $roomType = $this->booking->roomSlot->name ?? 'Room';
+        $mealType = $this->booking->roomSlot->meal_type ?? 'Not specified';
         $customer = $this->booking->customer_name;
         $price = number_format($this->booking->total_price, 2).' '.$this->booking->currency;
 
@@ -35,6 +36,7 @@ class HotelBookingReceivedNotification extends Notification
             ->line("Customer: {$customer}")
             ->line("Hotel: {$hotelName}")
             ->line("Room Category: {$roomType}")
+            ->line("Meal Type: {$mealType}")
             ->line("Check-in: {$this->booking->check_in?->format('Y-m-d')} | Check-out: {$this->booking->check_out?->format('Y-m-d')}")
             ->line("Total Price: {$price}")
             ->line('Please review and update the booking status in the backoffice.');

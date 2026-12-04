@@ -10,6 +10,9 @@ class HotelRoomSlot extends Model
 {
     use HasFactory;
 
+    /** @var list<string> */
+    public const MEAL_TYPES = ['Room Only', 'Breakfast', 'Half Board', 'Full Board', 'All Inclusive'];
+
     protected $fillable = [
         'hotel_id',
         'name',
@@ -19,6 +22,7 @@ class HotelRoomSlot extends Model
         'currency',
         'month',
         'season_type',
+        'meal_type',
         'is_active',
     ];
 

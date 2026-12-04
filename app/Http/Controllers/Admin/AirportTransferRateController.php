@@ -6,7 +6,6 @@ use App\Http\Requests\Admin\StoreAirportTransferRateRequest;
 use App\Http\Requests\Admin\UpdateAirportTransferRateRequest;
 use App\Models\AirportTransferRate;
 use App\Models\AirportTransferZone;
-use App\Models\VehicleType;
 use App\Services\AirportTransferRateService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,9 +22,9 @@ class AirportTransferRateController extends AdminController
         $rate->load(['airport', 'zone', 'vehicleType']);
 
         return response()->json([
-            'success'  => true,
-            'message'  => 'Rate created successfully.',
-            'rate'     => $this->formatRate($rate),
+            'success' => true,
+            'message' => 'Rate created successfully.',
+            'rate' => $this->formatRate($rate),
             'row_html' => view('admin.transfers._airport_rate_row', compact('rate'))->render(),
         ]);
     }
@@ -36,9 +35,9 @@ class AirportTransferRateController extends AdminController
         $rate->load(['airport', 'zone', 'vehicleType']);
 
         return response()->json([
-            'success'  => true,
-            'message'  => 'Rate updated successfully.',
-            'rate'     => $this->formatRate($rate),
+            'success' => true,
+            'message' => 'Rate updated successfully.',
+            'rate' => $this->formatRate($rate),
             'row_html' => view('admin.transfers._airport_rate_row', compact('rate'))->render(),
         ]);
     }
@@ -49,7 +48,7 @@ class AirportTransferRateController extends AdminController
         $rate->refresh();
 
         return response()->json([
-            'success'   => true,
+            'success' => true,
             'is_active' => $rate->is_active,
         ]);
     }
@@ -74,33 +73,13 @@ class AirportTransferRateController extends AdminController
         ]);
 
         $zone = AirportTransferZone::create([
-            'name'      => $request->name,
+            'name' => $request->name,
             'is_active' => true,
         ]);
 
         return response()->json([
             'success' => true,
-            'zone'    => ['id' => $zone->id, 'name' => $zone->name],
-        ]);
-    }
-
-    /**
-     * Endpoint to create a new vehicle type inline from the airport modal.
-     */
-    public function storeVehicleType(Request $request): JsonResponse
-    {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-        ]);
-
-        $vehicleType = VehicleType::create([
-            'name'      => $request->name,
-            'is_active' => true,
-        ]);
-
-        return response()->json([
-            'success'      => true,
-            'vehicle_type' => ['id' => $vehicleType->id, 'name' => $vehicleType->name],
+            'zone' => ['id' => $zone->id, 'name' => $zone->name],
         ]);
     }
 
@@ -110,19 +89,19 @@ class AirportTransferRateController extends AdminController
     private function formatRate(AirportTransferRate $rate): array
     {
         return [
-            'id'              => $rate->id,
-            'airport_id'      => $rate->airport_id,
-            'transfer_type'   => $rate->transfer_type,
-            'zone_id'         => $rate->zone_id,
+            'id' => $rate->id,
+            'airport_id' => $rate->airport_id,
+            'transfer_type' => $rate->transfer_type,
+            'zone_id' => $rate->zone_id,
             'vehicle_type_id' => $rate->vehicle_type_id,
-            'airport'         => $rate->airport->name,
-            'zone'            => $rate->zone->name,
-            'vehicle_type'    => $rate->vehicleType->name,
-            'fare_type'       => $rate->fare_type,
-            'price'           => $rate->price,
-            'currency'        => $rate->currency,
-            'notes'           => $rate->notes,
-            'is_active'       => $rate->is_active,
+            'airport' => $rate->airport->name,
+            'zone' => $rate->zone->name,
+            'vehicle_type' => $rate->vehicleType->name,
+            'fare_type' => $rate->fare_type,
+            'price' => $rate->price,
+            'currency' => $rate->currency,
+            'notes' => $rate->notes,
+            'is_active' => $rate->is_active,
         ];
     }
 }

@@ -289,6 +289,7 @@
                                         <tr>
                                             <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Slot Name</th>
                                             <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Capacity</th>
+                                            <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Meal Type</th>
                                             <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Month & Season</th>
                                             <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Price/Night</th>
                                             <th class="px-4 py-3 text-left text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Currency</th>
@@ -302,6 +303,7 @@
                                             <tr class="hover:bg-gray-50/60 transition-colors">
                                                 <td class="px-4 py-3 text-xs font-semibold text-gray-900" x-text="slot.name"></td>
                                                 <td class="px-4 py-3 text-xs text-gray-600" x-text="slot.capacity + ' guests'"></td>
+                                                <td class="px-4 py-3 text-xs text-gray-600" x-text="slot.meal_type || '—'"></td>
                                                 <td class="px-4 py-3 text-xs text-gray-600">
                                                     <template x-if="slot.month">
                                                         <span class="inline-flex items-center gap-1.5 flex-wrap">
@@ -355,7 +357,7 @@
                                         </template>
                                         <template x-if="!hotel.slots || hotel.slots.length === 0">
                                             <tr>
-                                                <td colspan="8" class="px-4 py-6 text-center text-xs text-gray-400 italic">
+                                                <td colspan="9" class="px-4 py-6 text-center text-xs text-gray-400 italic">
                                                     No slots/rooms added yet. Click "+ Add Room Slot" above.
                                                 </td>
                                             </tr>
@@ -729,6 +731,22 @@
                             </select>
                         </div>
                     </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-900 mb-1.5">Meal Type</label>
+                        <select 
+                            x-model="slotForm.meal_type"
+                            class="w-full bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-900"
+                        >
+                            <option value="">Select Meal Type</option>
+                            @foreach (\App\Models\HotelRoomSlot::MEAL_TYPES as $mealType)
+                                <option value="{{ $mealType }}">{{ $mealType }}</option>
+                            @endforeach
+                        </select>
+                        <template x-if="slotErrors.meal_type">
+                            <p class="text-xs text-rose-500 mt-1" x-text="slotErrors.meal_type[0]"></p>
+                        </template>
+                    </div>
+
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-gray-900 mb-1.5">Month</label>
@@ -872,6 +890,7 @@ function adminHotels() {
             currency: 'AED',
             month: '',
             season_type: '',
+            meal_type: '',
             is_active: true
         },
 
@@ -1288,6 +1307,7 @@ function adminHotels() {
                 currency: 'AED',
                 month: '',
                 season_type: '',
+                meal_type: '',
                 is_active: true
             };
             this.slotModalOpen = true;
@@ -1306,6 +1326,7 @@ function adminHotels() {
                 currency: slot.currency || 'AED',
                 month: slot.month || '',
                 season_type: slot.season_type || '',
+                meal_type: slot.meal_type || '',
                 is_active: Boolean(slot.is_active)
             };
             this.slotModalOpen = true;

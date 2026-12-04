@@ -207,3 +207,55 @@ it('clears season_type if month is empty when storing or updating room slot', fu
         'season_type' => null,
     ]);
 });
+
+it('allows admin to set and change the meal type of a room slot', function () {
+    $payload = [
+        'name' => 'Deluxe Room',
+        'capacity' => 2,
+        'available_qty' => 5,
+        'price_per_night' => 300,
+        'currency' => 'SAR',
+        'meal_type' => 'Breakfast',
+        'is_active' => true,
+    ];
+
+    $slotId = $this->actingAs($this->admin)
+        ->postJson(route('admin.hotels.slots.store', $this->hotel), $payload)
+        ->assertOk()
+        ->assertJsonPath('slot.meal_type', 'Breakfast')
+        ->json('slot.id');
+
+    $this->putJson(route('admin.hotels.slots.update', $slotId), [...$payload, 'meal_type' => 'Half Board'])
+        ->assertOk()
+        ->assertJsonPath('slot.meal_type', 'Half Board');
+
+    $this->putJson(route('admin.hotels.slots.update', $slotId), [...$payload, 'meal_type' => ''])
+        ->assertOk()
+        ->assertJsonPath('slot.meal_type', null);
+});
+
+it('rejects an unknown meal type', function () {
+    $this->actingAs($this->admin)
+        ->postJson(route('admin.hotels.slots.store', $this->hotel), [
+            'name' => 'Deluxe Room',
+            'capacity' => 2,
+            'available_qty' => 5,
+            'price_per_night' => 300,
+            'currency' => 'SAR',
+            'meal_type' => 'Midnight Snack',
+        ])
+        ->assertStatus(422)
+        ->assertJsonValidationErrors(['meal_type']);
+});
+
+it('shows the meal type to agents searching for hotels', function () {
+    HotelRoomSlot::factory()->create([
+        'hotel_id' => $this->hotel->id,
+        'meal_type' => 'Full Board',
+    ]);
+
+    $this->actingAs($this->agent)
+        ->getJson(route('agent.hotels.index'))
+        ->assertOk()
+        ->assertJsonPath('hotels.data.0.slots.0.meal_type', 'Full Board');
+});
